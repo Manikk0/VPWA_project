@@ -165,7 +165,7 @@ export default defineConfig((/* ctx */) => {
       // extendSSGInjectManifestOptions (cfg) {},
     },
 
-    // https://v2.quasar.dev/quasar-cli-vite/developing-pwa/configuring-pwa
+    // nastavenia PWA - service worker vygeneruje Quasar sam
     pwa: {
       workboxMode: 'GenerateSW', // 'GenerateSW' or 'InjectManifest'
       // swFilename: 'sw.js',

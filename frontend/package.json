@@ -1,8 +1,8 @@
 {
   "name": "vpwa-project",
   "version": "0.0.1",
-  "description": "A Quasar Project",
-  "productName": "Quasar App",
+  "description": "Aplikácia na textovú komunikáciu v štýle IRC (Slack)",
+  "productName": "ChatLine",
   "type": "module",
   "private": true,
   "scripts": {
@@ -10,6 +10,8 @@
     "lint:check": "prettier \"**/*.{js,vue,css,scss,html,md,json}\" --ignore-path .gitignore && eslint -c ./eslint.config.js \"./src*/**/*.{js,cjs,mjs,vue}\"",
     "dev": "quasar dev",
     "build": "quasar build",
+    "dev:pwa": "quasar dev -m pwa",
+    "build:pwa": "quasar build -m pwa",
     "postinstall": "quasar prepare --silent"
   },
   "dependencies": {
