@@ -159,9 +159,9 @@
               style="word-break: break-word"
             >
               <span v-for="(word, wIndex) in msg.text.split(' ')" :key="wIndex">
-                <!-- ak slovo zacina @, zvyraznime ho ako stitok -->
+                <!-- ak je slovo @nick clena kanala, zvyraznime ho -->
                 <span
-                  v-if="word.startsWith('@')"
+                  v-if="isValidMention(word, msg)"
                   class="bg-hunter-green text-dust-grey q-px-xs rounded-borders text-weight-bold"
                 >
                   {{ word }}
@@ -344,11 +344,20 @@ function showTypingDraft(nick) {
 // funkcia zisti ci je v sprave spomenuty aktualne prihlaseny pouzivatel so zavinacom
 function isMentioned(msg) {
   // spravy zo servera maju zoznam oznacenych pouzivatelov (z tabulky message_mentions)
-  if (msg.mentions) {
-    return msg.mentions.includes(chatStore.currentUser)
-  }
-  // simulovane spravy zoznam nemaju - hladame @nick priamo v texte
-  return msg.text.includes(`@${chatStore.currentUser}`)
+  return msg.mentions.includes(chatStore.currentUser)
+}
+
+// funkcia zisti ci je oznacenie platne
+function isValidMention(word, msg) {
+  if (!word.startsWith('@')) return false
+
+  // rovnako ako na backende odstranime @ a tiez znaky ako !, ?, ...
+  const nick = word
+    .slice(1)
+    .replace(/[^a-zA-Z0-9_]/g, '')
+    .toLowerCase()
+
+  return msg.mentions.includes(nick)
 }
 
 // funkcia na posun chatu uplne nadol

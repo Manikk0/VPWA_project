@@ -555,6 +555,12 @@ export const useChatStore = defineStore('chat', {
         return
       }
 
+      // nazov kanala nesmie obsahovat medzeru (inak by sa nedal zadat cez /join)
+      if (cleanName.includes(' ')) {
+        notifyWarning('Názov kanála nesmie obsahovať medzeru!')
+        return
+      }
+
       try {
         // odosleme poziadavku na server s nazvom a typom kanala (public alebo private)
         const response = await api.post('/channels/join', {
