@@ -118,6 +118,7 @@
           :disable="!userScrolledUp"
           @load="onLoadOlderMessages"
           :offset="100"
+          :debounce="0"
         >
           <!-- nacitavaci spiner pri scrollovani nahor -->
           <template #loading>
@@ -398,6 +399,9 @@ async function onLoadOlderMessages(index, done) {
     done(true)
     return
   }
+
+  // nacitavaci spiner nechame zobrazeny celu 1 sekundu, az potom nacitame starsie spravy
+  await new Promise((resolve) => setTimeout(resolve, 1000))
 
   // nacitame dalsiu davku starsich sprav zo servera
   const hasMore = await chatStore.loadOlderMessages()
